@@ -33,6 +33,24 @@
 5. 建库：`python build_dify_index.py`
 6. 提问：`python ask_dify.py "怎么创建知识库"`
 
+
+## 质量评估（Ragas）
+
+用 [Ragas](https://docs.ragas.io/) 对 6 个真实问题做忠实度（Faithfulness）评估，
+DeepSeek 作为裁判模型。
+
+| 阶段 | top_k | Faithfulness |
+|------|-------|--------------|
+| 初版 | 3 | 0.72 |
+| 优化后 | 9 | **0.98** |
+
+**诊断与优化**：初版 top_k=3 召回不足，正确答案散落在第 2~10 名导致漏答；
+通过 `diagnose.py` 检查检索命中分布，把 top_k 提到 9 补足召回，忠实度提升 0.26。
+
+评估复现：`python eval_dify_ragas.py`
+
+
+
 ## 核心亮点
 
 1. **出处追踪**：每个回答标注来源链接，可解释、可追溯

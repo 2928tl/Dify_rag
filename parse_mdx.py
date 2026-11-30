@@ -17,8 +17,8 @@ def clean_jsx(text):
 def clean_markdown(text):
     text = re.sub(r"\*\*(.+?)\*\*", r"\1", text)      #先处理加粗和`代码`
     text = re.sub(r"`(.+?)`", r"\1", text)  # `代码` -> 代码
-    text = re.sub(r"#",r"",text)
-    text = re.sub(r">",r"",text)
+    text = re.sub(r"(?m)^#{1,6}\s*", "", text)  # 只删行首的标题号(1~6个#), 正文里的#保留
+    text = re.sub(r"(?m)^\s*>\s?", "", text)
     text = re.sub(r"!\[.*?\(.*?\)", r"", text)
     text = re.sub(r"\[(.+?)]\(.*?\)", r"\1", text)  # [文字](链接) -> 文字
     return text

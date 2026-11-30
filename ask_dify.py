@@ -12,7 +12,7 @@ model = SentenceTransformer(BGE_MODEL_PATH,trust_remote_code=True)
 client= chromadb.PersistentClient(path=CHROMA_PATH)
 col=client.get_or_create_collection(name="dify_docs")
 
-def ask(question,top_k=3):
+def ask(question,top_k=9):
     qv = model.encode(question,normalize_embeddings=True)
     result=col.query(query_embeddings=[qv.tolist()],n_results=top_k)
 
